@@ -36,6 +36,33 @@ def btn(txt="Pedir por WhatsApp", extra=""):
     return f'<a class="btn btn--wa {extra}" href="{WA}" target="_blank" rel="noopener"><span>{txt}</span><span class="vh"> (se abre en una pestaña nueva)</span></a>'
 
 
+# ---------- datos para buscadores e IA (solo datos ya visibles en el sitio) ----------
+BASE = "https://rugido-de-leon.vercel.app/"  # cambiar cuando haya dominio propio
+FECHA = "2026-11-30"
+IG = "https://www.instagram.com/rugidodeleon.oficial/"
+DESC = "Rugido de León es un Malbec 2025 de San Rafael, Mendoza, elaborado por Almabras S.A. y comercializado por Quilam S.A.S."
+ORG = {"@type": "Organization", "@id": BASE + "#org", "name": "Rugido de León", "legalName": "Quilam S.A.S.",
+       "taxID": "30-71623577-3", "url": BASE, "logo": BASE + "assets/og.jpg", "description": DESC,
+       "email": "rugidodeleonoficialsf@gmail.com", "telephone": "+54 3564 675441", "sameAs": [IG],
+       "address": {"@type": "PostalAddress", "streetAddress": "Belgrano 4016", "postalCode": "2400",
+                   "addressLocality": "San Francisco", "addressRegion": "Córdoba", "addressCountry": "AR"},
+       "areaServed": ["San Francisco", "Córdoba", "Ciudad Autónoma de Buenos Aires", "Rosario", "Rafaela"]}
+VINO = {"@type": "Product", "name": "Rugido de León Malbec 2025", "category": "Vino tinto Malbec",
+        "description": "Malbec seco de San Rafael, Mendoza: frutas rojas, toques de madera y taninos suaves.",
+        "image": BASE + "assets/og.jpg", "brand": {"@type": "Brand", "name": "Rugido de León"},
+        "additionalProperty": [{"@type": "PropertyValue", "name": n, "value": v} for n, v in
+            [("Cepa", "Malbec"), ("Alcohol", "13,1%"), ("Estilo", "Seco"), ("Cosecha", "2025"), ("Medida", "750 ml")]]}
+WEB = {"@type": "WebSite", "name": "Rugido de León", "url": BASE, "inLanguage": "es-AR", "publisher": {"@id": BASE + "#org"}}
+
+
+def ld(*nodos):
+    j = json.dumps({"@context": "https://schema.org", "@graph": list(nodos)}, ensure_ascii=False)
+    return '<script type="application/ld+json">' + j + "</script>"
+
+
+LD_HOME = ld(ORG, WEB, VINO, {"@type": "WebPage", "url": BASE, "name": "Rugido de León", "dateModified": FECHA})
+
+
 page = f"""<!doctype html>
 <html lang="es-AR">
 <head>
@@ -45,13 +72,22 @@ page = f"""<!doctype html>
 <meta name="description" content="Malbec 2025 de San Rafael, Mendoza. Seco, de frutas rojas y taninos suaves. Pedilo por WhatsApp.">
 <meta property="og:title" content="Rugido de León | La libertad no se negocia, se conquista">
 <meta property="og:description" content="Malbec 2025 de San Rafael, Mendoza. Pedilo por WhatsApp.">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image" content="{BASE}assets/og.jpg">
+<meta property="og:url" content="{BASE}">
+<meta property="og:site_name" content="Rugido de León">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="{BASE}">
+{LD_HOME}
 <meta name="theme-color" content="#0F1633">
 <link rel="preload" href="assets/hero-noche.webp" as="image" media="(min-width: 861px)" fetchpriority="high">
 <link rel="preload" href="assets/hero-noche-celular.webp" as="image" media="(max-width: 860px)" fetchpriority="high">
 <link rel="preload" href="assets/botella.webp" as="image">
 <link rel="preload" href="fonts/LibreBaskerville-Variable.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=204">
+<link rel="stylesheet" href="styles.css?v=206">
 <noscript><style>.pie{{background-image:url("assets/pie-andes.webp")}}.reveal>*{{opacity:1!important;transform:none!important}}.ln>span{{transform:none!important}}.hero__cta>*{{opacity:1!important;transform:none!important}}</style></noscript>
 </head>
 <body>
@@ -202,6 +238,7 @@ page = f"""<!doctype html>
       <h2 class="detalle">Información</h2>
       <!-- Páginas legales en BORRADOR: revisar con un abogado y completar los datos entre corchetes antes de publicar -->
       <ul class="pie__lista">
+        <li><a href="preguntas.html">Quiénes somos y preguntas</a></li>
         <li><a href="terminos.html">Términos de venta</a></li>
         <li><a href="privacidad.html">Política de privacidad</a></li>
         <li><a href="arrepentimiento.html">Botón de arrepentimiento</a></li>
@@ -235,14 +272,14 @@ page = f"""<!doctype html>
         <button class="btn" id="edad-si" type="button">Sí, soy mayor de 18</button>
         <button class="btn btn--sec" id="edad-no" type="button">No</button>
       </div>
-      <p class="edad__nota" id="edad-nota" hidden>Gracias por tu honestidad. Volvé cuando tengas 18 años.</p>
+      <p class="edad__nota" id="edad-nota" role="status"></p>
       <p class="edad__legal">{LEGAL}</p>
     </div>
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.min.js"></script>
-<script src="main.js?v=145"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.min.js" integrity="sha384-dfVjORqODkxAh3ECkcX+hquq/NhHWpbxW8/WemeXIqtUT5p2BSI9GAWWSUbTpJ3m" crossorigin="anonymous"></script>
+<script src="main.js?v=146"></script>
 </body>
 </html>
 """
@@ -257,6 +294,8 @@ def legal(archivo, titulo, cuerpo):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex">
 <title>{titulo} | Rugido de León</title>
 <link rel="stylesheet" href="styles.css">
@@ -327,3 +366,31 @@ legal("arrepentimiento.html", "Botón de arrepentimiento", f"""
   <p>Datos del vendedor: {VENDEDOR}.</p>
 """)
 print("paginas legales generadas")
+
+
+# ---------- quienes somos y preguntas frecuentes (revisar con el cliente antes de publicar) ----------
+SOMOS = [
+    "Rugido de León es un Malbec de San Rafael, Mendoza. Se elabora y fracciona en la bodega Almabras, en Las Paredes (Los Sauces 2227), con Malbec de la zona. Registro INV K72643.",
+    "Lo comercializa Quilam S.A.S., CUIT 30-71623577-3, con domicilio en Belgrano 4016, San Francisco, Córdoba.",
+]
+PREGUNTAS = [
+    ("¿Qué vino es Rugido de León?", "Un Malbec 2025 seco de San Rafael, Mendoza, de 13,1% de alcohol, en botella de 750 ml. Tiene notas de frutas rojas, sutiles toques de madera y taninos suaves."),
+    ("¿Dónde se elabora?", "Se elabora y fracciona en la bodega Almabras S.A., en Las Paredes, San Rafael, Mendoza."),
+    ("¿Cómo se compra?", "Por WhatsApp al 3564 507507. Viene en caja de seis botellas. El pago es en efectivo o transferencia."),
+    ("¿Hacen envíos?", "El envío a las sucursales de San Francisco, Buenos Aires, Córdoba, Rafaela y Rosario es sin cargo. A domicilio es sin cargo desde 3 cajas en Rafaela, Córdoba, CABA, AMBA, Rosario y San Francisco; con menos de 3 cajas cuesta $29.000, salvo en San Francisco, donde siempre es sin cargo."),
+    ("¿Venden a restaurantes, vinotecas y distribuidoras?", "Sí. Hay precios por cantidad y por palet (150 cajas, 900 botellas). La lista se pide por WhatsApp."),
+    ("¿Quién puede comprar?", "Solo mayores de 18 años. Beber con moderación."),
+]
+LD_PREG = ld(ORG, {"@type": "FAQPage", "url": BASE + "preguntas.html", "dateModified": FECHA, "mainEntity": [
+    {"@type": "Question", "name": p, "acceptedAnswer": {"@type": "Answer", "text": r}} for p, r in PREGUNTAS]})
+cuerpo = "  <h2>Quiénes somos</h2>\n" + "".join(f"  <p>{t}</p>\n" for t in SOMOS)
+cuerpo += "".join(f"  <h2>{p}</h2>\n  <p>{r}</p>\n" for p, r in PREGUNTAS)
+cuerpo += f'  <h2>Contacto</h2>\n  <p>WhatsApp 3564 507507. Consultas y reclamos: 3564 675441 o <a href="mailto:rugidodeleonoficialsf@gmail.com">rugidodeleonoficialsf@gmail.com</a>. Instagram: <a href="{IG}" target="_blank" rel="noopener">@rugidodeleon.oficial</a>.</p>'
+legal("preguntas.html", "Rugido de León: quiénes somos y preguntas", cuerpo)
+h = open("preguntas.html").read().replace('<meta name="robots" content="noindex">',
+    f'<meta name="description" content="Quiénes elaboran y venden el Malbec Rugido de León, cómo comprarlo y cómo son los envíos.">\n<link rel="canonical" href="{BASE}preguntas.html">\n{LD_PREG}')
+open("preguntas.html", "w").write(h)
+
+open("robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
+urls = "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{FECHA}</lastmod></url>\n" for u in ["", "preguntas.html"])
+open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
