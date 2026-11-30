@@ -655,3 +655,21 @@ html.lenis{scroll-behavior:auto}
 .edad{background:radial-gradient(ellipse 75% 70% at 50% 45%,#4a2169,#240d39 60%,#170826)}
 .edad::before{display:none}
 .edad__caja{background:#fff}
+
+/* ---- nada puede ensanchar la página: si un navegador no entiende overflow:clip, usa hidden ---- */
+html,body,.tramo{overflow-x:clip}
+.pila,#origen,.card{overflow:hidden;overflow:clip}
+@media (max-width:860px){
+  /* guirnaldas más finas: más aire para el contenido */
+  :is(#marca,#origen,#vino-en-accion,#envios)::before,:is(#marca,#origen,#vino-en-accion,#envios)::after{width:11px}
+  /* ficha del vino: el renglón de arriba (Notas, Toques, Taninos y los datos) en azul tinta; el de abajo en violeta */
+  #marca .notas .detalle,#marca .ficha dd{color:#1D214F}
+  #marca .notas li,#marca .ficha dt{color:var(--violeta)}
+}
+
+/* ---- home en celular: foto vertical propia, nítida y con color; sin los velos que la apagaban ---- */
+@media (max-width:860px){
+  .capa{background-image:url("assets/hero-celular-color.webp")}
+  .hero::before{height:260px;background:linear-gradient(rgba(15,22,51,.5),rgba(15,22,51,.22) 60%,rgba(15,22,51,0))}
+  .hero::after{height:190px;background:linear-gradient(rgba(15,22,51,0),rgba(15,22,51,.72))}
+}

@@ -84,10 +84,10 @@ page = f"""<!doctype html>
 {LD_HOME}
 <meta name="theme-color" content="#0F1633">
 <link rel="preload" href="assets/hero-noche.webp" as="image" media="(min-width: 861px)" fetchpriority="high">
-<link rel="preload" href="assets/hero-noche-celular.webp" as="image" media="(max-width: 860px)" fetchpriority="high">
+<link rel="preload" href="assets/hero-celular-color.webp" as="image" media="(max-width: 860px)" fetchpriority="high">
 <link rel="preload" href="assets/botella.webp" as="image">
 <link rel="preload" href="fonts/LibreBaskerville-Variable.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=208">
+<link rel="stylesheet" href="styles.css?v=209">
 <noscript><style>.pie{{background-image:url("assets/pie-andes.webp")}}.reveal>*{{opacity:1!important;transform:none!important}}.ln>span{{transform:none!important}}.hero__cta>*{{opacity:1!important;transform:none!important}}</style></noscript>
 </head>
 <body>
