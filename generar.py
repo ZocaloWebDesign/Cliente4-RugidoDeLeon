@@ -76,6 +76,10 @@ page = f"""<!doctype html>
 <meta property="og:url" content="{BASE}">
 <meta property="og:site_name" content="Rugido de León">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="{BASE}">
 {LD_HOME}
 <meta name="theme-color" content="#0F1633">
@@ -289,6 +293,8 @@ def legal(archivo, titulo, cuerpo):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex">
 <title>{titulo} | Rugido de León</title>
 <link rel="stylesheet" href="styles.css">
