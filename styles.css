@@ -650,3 +650,8 @@ html.lenis{scroll-behavior:auto}
 /* datos del vendedor: línea discreta en el pie */
 .pie__datos{margin:.75rem 0 0;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5);max-width:34rem;font-size:.6875rem;line-height:1.5;opacity:.75}
 .pie__datos a{color:inherit}
+
+/* aviso de edad: fondo violeta profundo (antes, la foto desenfocada sobre azul) */
+.edad{background:radial-gradient(ellipse 75% 70% at 50% 45%,#4a2169,#240d39 60%,#170826)}
+.edad::before{display:none}
+.edad__caja{background:#fff}
