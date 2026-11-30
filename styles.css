@@ -257,7 +257,6 @@ p,li{text-wrap:pretty}
 @media (hover:hover) and (pointer:fine){.edad .btn--sec:hover{background:rgba(29,33,79,.07);color:var(--texto)}}
 .edad .btn--sec:active{background:rgba(29,33,79,.14);color:var(--texto)}
 .edad__nota{margin:18px 0 0;color:var(--texto);font-weight:600}
-.edad__nota:empty{margin:0}
 .edad__legal{margin:22px 0 0;font-size:.8125rem;color:var(--texto2)}
 .edad :focus-visible{outline-color:var(--boton)}
 @media (max-width:640px){
@@ -638,12 +637,6 @@ html.lenis{scroll-behavior:auto}
 }
 .hero .nav,.hero .hero__legal,.hero .hero__cta .btn{color:#fff}
 
-/* celular acostado: lema y botón a la izquierda, botella a la derecha (sin esto la botella tapa el texto) */
-@media (max-width:860px) and (orientation:landscape) and (max-height:500px){
-  :root{--b-alto:68dvh;--b-base:8dvh}
-  .capa{background-image:url("assets/hero-noche.webp")}
-  .botella{margin:0 17vw 0 auto}   /* queda en el hueco del menú al deslizar */
-  .hero__titulo{left:0;right:auto;top:76px;width:66vw;text-align:left;font-size:clamp(1.7rem,11dvh,2.8rem);line-height:1.1}
-  .hero .btn{right:auto;width:min(320px,52vw);bottom:62px}
-  .hero__legal{right:auto;width:62vw;text-align:left;bottom:12px;font-size:.75rem}
-}
+/* datos del vendedor: línea discreta en el pie */
+.pie__datos{margin:.75rem 0 0;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5);max-width:34rem;font-size:.6875rem;line-height:1.5;opacity:.75}
+.pie__datos a{color:inherit}
