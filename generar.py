@@ -51,7 +51,7 @@ page = f"""<!doctype html>
 <link rel="preload" href="assets/hero-noche-celular.webp" as="image" media="(max-width: 860px)" fetchpriority="high">
 <link rel="preload" href="assets/botella.webp" as="image">
 <link rel="preload" href="fonts/LibreBaskerville-Variable.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="styles.css?v=203">
+<link rel="stylesheet" href="styles.css?v=204">
 <noscript><style>.pie{{background-image:url("assets/pie-andes.webp")}}.reveal>*{{opacity:1!important;transform:none!important}}.ln>span{{transform:none!important}}.hero__cta>*{{opacity:1!important;transform:none!important}}</style></noscript>
 </head>
 <body>
@@ -234,14 +234,14 @@ page = f"""<!doctype html>
         <button class="btn" id="edad-si" type="button">Sí, soy mayor de 18</button>
         <button class="btn btn--sec" id="edad-no" type="button">No</button>
       </div>
-      <p class="edad__nota" id="edad-nota" hidden>Gracias por tu honestidad. Volvé cuando tengas 18 años.</p>
+      <p class="edad__nota" id="edad-nota" role="status"></p>
       <p class="edad__legal">{LEGAL}</p>
     </div>
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.min.js"></script>
-<script src="main.js?v=145"></script>
+<script src="main.js?v=146"></script>
 </body>
 </html>
 """

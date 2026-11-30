@@ -257,6 +257,7 @@ p,li{text-wrap:pretty}
 @media (hover:hover) and (pointer:fine){.edad .btn--sec:hover{background:rgba(29,33,79,.07);color:var(--texto)}}
 .edad .btn--sec:active{background:rgba(29,33,79,.14);color:var(--texto)}
 .edad__nota{margin:18px 0 0;color:var(--texto);font-weight:600}
+.edad__nota:empty{margin:0}
 .edad__legal{margin:22px 0 0;font-size:.8125rem;color:var(--texto2)}
 .edad :focus-visible{outline-color:var(--boton)}
 @media (max-width:640px){

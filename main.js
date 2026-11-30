@@ -56,7 +56,7 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   document.getElementById("edad-no").addEventListener("click", function () {
-    document.getElementById("edad-nota").hidden = false;
+    document.getElementById("edad-nota").textContent = "Gracias por tu honestidad. Volvé cuando tengas 18 años.";
   });
 
   /* 3b. Letras de "Rugido de León": la foto de adentro se desplaza hacia abajo al bajar y hacia arriba al subir */
