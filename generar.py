@@ -190,7 +190,7 @@ page = f"""<!doctype html>
     <div class="pie__marca reveal">
       <p class="pie__lema">La libertad no se negocia, se conquista.</p>
       {btn("Consultá por la oferta de fin de año")}
-      <p class="pie__legal">{LEGAL}<br>Elaborado por Almabras S.A., San Rafael, Mendoza (INV K72643).<br>Comercializa Quilam S.A.S., San Francisco, Córdoba.</p>
+      <p class="pie__legal">{LEGAL}<br>Elaborado por Almabras S.A., San Rafael, Mendoza (INV K72643).<br>Comercializa Quilam S.A.S., CUIT 30-71623577-3, IVA Responsable Inscripto.<br>Belgrano 4016, San Francisco, Córdoba.<br>Consultas y reclamos: 3564 675441 o <a href="mailto:rugidodeleonoficialsf@gmail.com">rugidodeleonoficialsf@gmail.com</a>, todos los días, las 24 horas.</p>
     </div>
     <div class="pie__col reveal">
       <h2 class="detalle">Contacto</h2>
@@ -264,7 +264,7 @@ def legal(archivo, titulo, cuerpo):
 <main class="legal">
   <a class="legal__volver" href="index.html">&larr; Volver al sitio</a>
   <h1>{titulo}</h1>
-  <p class="legal__aviso">Borrador para revisión legal. Completá los datos entre corchetes antes de publicar.</p>
+  <p>Última actualización: 30 de noviembre de 2026</p>
 {cuerpo}
 </main>
 </body>
@@ -272,7 +272,8 @@ def legal(archivo, titulo, cuerpo):
 """
     open(archivo, "w").write(h)
 
-VENDEDOR = "Quilam S.A.S., [CUIT a completar], [domicilio legal a completar], San Francisco, Córdoba"
+VENDEDOR = "Quilam S.A.S., CUIT 30-71623577-3, IVA Responsable Inscripto, domicilio en Belgrano 4016, (2400) San Francisco, Córdoba"
+ATENCION = "por teléfono o WhatsApp al 3564 675441, todos los días, las 24 horas"
 
 legal("terminos.html", "Términos de venta", f"""
   <h2>Quién vende</h2>
@@ -282,13 +283,15 @@ legal("terminos.html", "Términos de venta", f"""
   <h2>Cómo se hace un pedido</h2>
   <p>Los pedidos se hacen por WhatsApp al 3564 507507. El pedido se confirma cuando te respondemos con el detalle, el precio y la forma de pago.</p>
   <h2>Precios</h2>
-  <p>Los precios publicados son por botella de 750 ml y por caja de seis botellas, en pesos argentinos, [con IVA incluido: a confirmar]. Las ofertas rigen [hasta la fecha a completar] y mientras haya stock.</p>
+  <p>Los precios publicados son por botella de 750 ml y por caja de seis botellas, en pesos argentinos, sin IVA incluido: el IVA se suma al precio publicado. Las ofertas siguen vigentes, sin fecha de finalización, mientras haya stock.</p>
   <h2>Envíos</h2>
   <p>El envío a las sucursales (San Francisco, Buenos Aires, Córdoba, Rafaela y Rosario) es sin cargo. La entrega a domicilio en Rafaela, Córdoba, CABA, AMBA, Rosario y San Francisco es sin cargo desde 3 cajas; con menos de 3 cajas cuesta $29.000, salvo en San Francisco, donde siempre es sin cargo. Para los palets, las provincias y las condiciones se consultan y se confirman por WhatsApp.</p>
   <h2>Formas de pago</h2>
-  <p>[Medios de pago a completar.]</p>
+  <p>Efectivo o transferencia.</p>
   <h2>Cambios y devoluciones</h2>
   <p>Podés arrepentirte de la compra dentro de los 10 días corridos de recibido el producto. Mirá la página de Botón de arrepentimiento. Si el producto llega dañado, escribinos por WhatsApp y lo resolvemos.</p>
+  <h2>Consultas y reclamos</h2>
+  <p>Te atendemos {ATENCION}.</p>
   <h2>Consumo responsable</h2>
   <p>Beber con moderación. Prohibida su venta a menores de 18 años.</p>
 """)
@@ -297,13 +300,15 @@ legal("privacidad.html", "Política de privacidad", f"""
   <h2>Responsable de los datos</h2>
   <p>{VENDEDOR}.</p>
   <h2>Qué datos tratamos</h2>
-  <p>Cuando nos escribís por WhatsApp recibimos tu número de teléfono y el contenido de tu mensaje. Si hacés un pedido, además, los datos de entrega y de contacto que nos pasás. Este sitio no usa cookies de seguimiento ni formularios. [Confirmar si se suma medición de visitas.]</p>
+  <p>Cuando nos escribís por WhatsApp recibimos tu número de teléfono y el contenido de tu mensaje. Si hacés un pedido, además, los datos de entrega y de contacto que nos pasás. Este sitio no usa cookies de seguimiento ni formularios. Solo recuerda en tu navegador, mientras dura la visita, que confirmaste ser mayor de edad.</p>
+  <h2>Cuánto tiempo los guardamos</h2>
+  <p>No conservamos tus datos una vez resuelta la consulta o entregado el pedido, salvo los que la ley obliga a guardar, como los de facturación.</p>
   <h2>Para qué los usamos</h2>
   <p>Para responder tu consulta, gestionar el pedido, coordinar el envío y cumplir obligaciones legales y fiscales.</p>
   <h2>Con quién los compartimos</h2>
   <p>Con quien haga el envío y con los proveedores de pago, solo en lo necesario para entregarte el pedido. No vendemos tus datos.</p>
   <h2>Tus derechos</h2>
-  <p>Podés pedir acceso, rectificación o supresión de tus datos escribiéndonos por WhatsApp al 3564 507507. La Agencia de Acceso a la Información Pública (AAIP) es el órgano de control de la Ley 25.326 y puede atender denuncias.</p>
+  <p>Podés pedir acceso, rectificación o supresión de tus datos {ATENCION}, o por mail a rugidodeleonoficialsf@gmail.com. La Agencia de Acceso a la Información Pública (AAIP) es el órgano de control de la Ley 25.326 y puede atender denuncias.</p>
   <h2>Cambios</h2>
   <p>Podemos actualizar esta política. La versión vigente es la publicada en esta página.</p>
 """)
@@ -312,10 +317,10 @@ legal("arrepentimiento.html", "Botón de arrepentimiento", f"""
   <h2>Tu derecho</h2>
   <p>Si compraste a distancia, podés revocar la compra dentro de los 10 días corridos contados desde que recibiste el producto, sin costo para vos (art. 34 de la Ley 24.240 de Defensa del Consumidor).</p>
   <h2>Cómo pedirlo</h2>
-  <p>Escribinos por WhatsApp al 3564 507507 indicando tu nombre, el número o la fecha del pedido y que querés revocar la compra.</p>
+  <p>Escribinos por WhatsApp al 3564 507507 indicando tu nombre, el número o la fecha del pedido y que querés revocar la compra. También te atendemos {ATENCION}.</p>
   <p><a class="btn" href="{WA}" target="_blank" rel="noopener">Revocar mi compra por WhatsApp</a></p>
   <h2>Qué pasa después</h2>
-  <p>Te confirmamos la recepción de tu pedido de revocación, coordinamos la devolución del producto sin abrir y te devolvemos el dinero por el mismo medio de pago. [Plazos y forma de devolución a completar.]</p>
+  <p>Dentro de las 24 horas te confirmamos la recepción con un código de identificación, y te devolvemos el dinero de la compra del producto por el mismo medio de pago. Si el producto todavía no se envió, la devolución es directa. Si ya lo recibiste y estás dentro de los 10 días corridos, coordinamos antes la devolución del producto: el envío de vuelta lo paga el vendedor, sin costo para vos. La devolución procede siempre y cuando el producto no se haya abierto: si ya se abrió o se consumió, no hay devolución.</p>
   <p>Datos del vendedor: {VENDEDOR}.</p>
 """)
 print("paginas legales generadas")
