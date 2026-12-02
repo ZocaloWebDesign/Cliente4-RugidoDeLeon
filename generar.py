@@ -28,7 +28,7 @@ def mapa_svg():
     )
 
 
-WA = "https://wa.me/message/XOJZ5AEVAY3NC1"
+WA = "https://wa.me/5493564675441"
 LEGAL = "Beber con moderación. Prohibida su venta a menores de 18 años."
 
 
@@ -232,7 +232,7 @@ page = f"""<!doctype html>
     <div class="pie__col reveal">
       <h2 class="detalle">Contacto</h2>
       <ul class="pie__lista">
-        <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp 3564 507507<span class="vh"> (se abre en una pestaña nueva)</span></a></li>
+        <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp 3564 675441<span class="vh"> (se abre en una pestaña nueva)</span></a></li>
         <li><a href="https://www.instagram.com/rugidodeleon.oficial/" target="_blank" rel="noopener">@rugidodeleon.oficial<span class="vh"> (se abre en una pestaña nueva)</span></a></li>
       </ul>
       <h2 class="detalle">Información</h2>
@@ -321,7 +321,7 @@ legal("terminos.html", "Términos de venta", f"""
   <h2>Quién puede comprar</h2>
   <p>La venta de bebidas alcohólicas está prohibida a menores de 18 años. Al hacer un pedido declarás ser mayor de edad.</p>
   <h2>Cómo se hace un pedido</h2>
-  <p>Los pedidos se hacen por WhatsApp al 3564 507507. El pedido se confirma cuando te respondemos con el detalle, el precio y la forma de pago.</p>
+  <p>Los pedidos se hacen por WhatsApp al 3564 675441. El pedido se confirma cuando te respondemos con el detalle, el precio y la forma de pago.</p>
   <h2>Precios</h2>
   <p>Los precios publicados son por botella de 750 ml y por caja de seis botellas, en pesos argentinos, sin IVA incluido: el IVA se suma al precio publicado. Las ofertas siguen vigentes, sin fecha de finalización, mientras haya stock.</p>
   <h2>Envíos</h2>
@@ -359,7 +359,7 @@ legal("arrepentimiento.html", "Botón de arrepentimiento", f"""
   <h2>Tu derecho</h2>
   <p>Si compraste a distancia, podés revocar la compra dentro de los 10 días corridos contados desde que recibiste el producto, sin costo para vos (art. 34 de la Ley 24.240 de Defensa del Consumidor).</p>
   <h2>Cómo pedirlo</h2>
-  <p>Escribinos por WhatsApp al 3564 507507 indicando tu nombre, el número o la fecha del pedido y que querés revocar la compra. También te atendemos {ATENCION}.</p>
+  <p>Escribinos por WhatsApp al 3564 675441 indicando tu nombre, el número o la fecha del pedido y que querés revocar la compra. También te atendemos {ATENCION}.</p>
   <p><a class="btn" href="{WA}" target="_blank" rel="noopener">Revocar mi compra por WhatsApp</a></p>
   <h2>Qué pasa después</h2>
   <p>Dentro de las 24 horas te confirmamos la recepción con un código de identificación, y te devolvemos el dinero de la compra del producto por el mismo medio de pago. Si el producto todavía no se envió, la devolución es directa. Si ya lo recibiste y estás dentro de los 10 días corridos, coordinamos antes la devolución del producto: el envío de vuelta lo paga el vendedor, sin costo para vos. La devolución procede siempre y cuando el producto no se haya abierto: si ya se abrió o se consumió, no hay devolución.</p>
@@ -376,7 +376,7 @@ SOMOS = [
 PREGUNTAS = [
     ("¿Qué vino es Rugido de León?", "Un Malbec 2025 seco de San Rafael, Mendoza, de 13,1% de alcohol, en botella de 750 ml. Tiene notas de frutas rojas, sutiles toques de madera y taninos suaves."),
     ("¿Dónde se elabora?", "Se elabora y fracciona en la bodega Almabras S.A., en Las Paredes, San Rafael, Mendoza."),
-    ("¿Cómo se compra?", "Por WhatsApp al 3564 507507. Viene en caja de seis botellas. El pago es en efectivo o transferencia."),
+    ("¿Cómo se compra?", "Por WhatsApp al 3564 675441. Viene en caja de seis botellas. El pago es en efectivo o transferencia."),
     ("¿Hacen envíos?", "El envío a las sucursales de San Francisco, Buenos Aires, Córdoba, Rafaela y Rosario es sin cargo. A domicilio es sin cargo desde 3 cajas en Rafaela, Córdoba, CABA, AMBA, Rosario y San Francisco; con menos de 3 cajas cuesta $29.000, salvo en San Francisco, donde siempre es sin cargo."),
     ("¿Venden a restaurantes, vinotecas y distribuidoras?", "Sí. Hay precios por cantidad y por palet (150 cajas, 900 botellas). La lista se pide por WhatsApp."),
     ("¿Quién puede comprar?", "Solo mayores de 18 años. Beber con moderación."),
@@ -385,7 +385,7 @@ LD_PREG = ld(ORG, {"@type": "FAQPage", "url": BASE + "preguntas.html", "dateModi
     {"@type": "Question", "name": p, "acceptedAnswer": {"@type": "Answer", "text": r}} for p, r in PREGUNTAS]})
 cuerpo = "  <h2>Quiénes somos</h2>\n" + "".join(f"  <p>{t}</p>\n" for t in SOMOS)
 cuerpo += "".join(f"  <h2>{p}</h2>\n  <p>{r}</p>\n" for p, r in PREGUNTAS)
-cuerpo += f'  <h2>Contacto</h2>\n  <p>WhatsApp 3564 507507. Consultas y reclamos: 3564 675441 o <a href="mailto:rugidodeleonoficialsf@gmail.com">rugidodeleonoficialsf@gmail.com</a>. Instagram: <a href="{IG}" target="_blank" rel="noopener">@rugidodeleon.oficial</a>.</p>'
+cuerpo += f'  <h2>Contacto</h2>\n  <p>WhatsApp, consultas y reclamos: 3564 675441 o <a href="mailto:rugidodeleonoficialsf@gmail.com">rugidodeleonoficialsf@gmail.com</a>. Instagram: <a href="{IG}" target="_blank" rel="noopener">@rugidodeleon.oficial</a>.</p>'
 legal("preguntas.html", "Rugido de León: quiénes somos y preguntas", cuerpo)
 h = open("preguntas.html").read().replace('<meta name="robots" content="noindex">',
     f'<meta name="description" content="Quiénes elaboran y venden el Malbec Rugido de León, cómo comprarlo y cómo son los envíos.">\n<link rel="canonical" href="{BASE}preguntas.html">\n{LD_PREG}')
